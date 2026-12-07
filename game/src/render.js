@@ -38,7 +38,7 @@ function drawPlayer(ctx, state, p) {
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 11px Trebuchet MS, sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(String(p.num), p.x, p.y + 6 + bob * 0.4);
+  ctx.fillText(String(p.num), p.x, p.y + 8.5 + bob * 0.4);
   if (p === state.active && state.mode === 'playing') {
     ctx.strokeStyle = '#ffe45e'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.ellipse(p.x, p.y + 14, 19, 7, 0, 0, 6.283); ctx.stroke();
@@ -92,8 +92,11 @@ function drawHud(ctx, state) {
   ctx.fillText('TID', 218, 51);
   ctx.fillStyle = '#ffe45e'; ctx.font = 'bold 24px Trebuchet MS, sans-serif';
   ctx.fillText(clockText(state), 284, 51);
+  roundRect(ctx, W - 236, 20, 210, 58, 10);
+  ctx.fillStyle = 'rgba(10,18,28,0.88)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,210,63,0.7)'; ctx.lineWidth = 2; ctx.stroke();
   ctx.font = 'bold 15px Trebuchet MS, sans-serif';
-  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.fillStyle = 'rgba(255,255,255,0.92)';
   ctx.textAlign = 'right';
   ctx.fillText(DIFFICULTY[state.difficulty].label + (isMuted() ? '  ·  MUTED' : ''), W - 30, 40);
   if (state.active && state.mode === 'playing') {

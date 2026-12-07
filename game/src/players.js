@@ -91,7 +91,8 @@ export function updateAIPlayer(state, p, dt) {
     p.stamina = clamp(p.stamina - dt * 0.055, 0.25, 1);
     if (theirs && p.tackleCd <= 0 && dist(p.x, p.y, b.owner.x, b.owner.y) < 30) {
       p.tackleCd = 1.1;
-      const chance = p.team === 1 ? 0.34 * diff.react + 0.18 : 0.42;
+      let chance = p.team === 1 ? 0.34 * diff.react + 0.18 : 0.42;
+      if (b.owner === state.active) chance *= 0.35; // human carrier gets a fair duel
       if (Math.random() < chance) {
         b.owner = p; b.lastTouch = p.team; sfx.tackle();
         state.flash = TEAMS[p.team].name + ' win it back!';

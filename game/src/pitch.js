@@ -70,10 +70,12 @@ function drawLines(ctx) {
     ctx.arc(gx + dir * 104, CY, 62, side === 0 ? -0.93 : Math.PI - 0.93,
             side === 0 ? 0.93 : Math.PI + 0.93);
     ctx.stroke();
-    // Corner arcs.
+    // Corner arcs (quarter circles inside the pitch).
     for (const cy of [y, y + h]) {
+      const a0 = side === 0 ? (cy === y ? 0 : -Math.PI / 2)
+                            : (cy === y ? Math.PI / 2 : Math.PI);
       ctx.beginPath();
-      ctx.arc(gx, cy, 14, 0, 6.283);
+      ctx.arc(gx, cy, 14, a0, a0 + Math.PI / 2);
       ctx.stroke();
     }
   }

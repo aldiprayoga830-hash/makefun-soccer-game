@@ -26,7 +26,7 @@ export const FORMATION = [
   { role: 'DF', fx: 0.20, fy: 0.80, num: 3 },
   { role: 'MF', fx: 0.42, fy: 0.36, num: 8 },
   { role: 'MF', fx: 0.42, fy: 0.68, num: 10 },
-  { role: 'FW', fx: 0.47, fy: 0.50, num: 9 },
+  { role: 'FW', fx: 0.43, fy: 0.50, num: 9 },
 ];
 
 export const DIFFICULTY = {
